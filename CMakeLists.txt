@@ -1,0 +1,34 @@
+cmake_minimum_required(VERSION 3.16)
+project(CrackGrowth LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Debug)
+endif()
+
+# Strict warnings, same spirit as the SpMV project
+set(CRACKGROWTH_WARNINGS -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion
+                         -Wshadow -Wold-style-cast -Wfloat-equal -Werror)
+
+# ---------------- library ----------------
+add_library(crackgrowth
+  src/ODEModel.cpp
+  src/ParisCrackModel.cpp
+  src/TimeIntegrator.cpp
+  src/RK4.cpp
+  src/IntegratorFactory.cpp
+)
+target_include_directories(crackgrowth PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_options(crackgrowth PRIVATE ${CRACKGROWTH_WARNINGS})
+
+# ---------------- tests ----------------
+enable_testing()
+foreach(t test_paris_model test_rk4)
+  add_executable(${t} tests/${t}.cpp)
+  target_link_libraries(${t} PRIVATE crackgrowth)
+  target_compile_options(${t} PRIVATE ${CRACKGROWTH_WARNINGS})
+  add_test(NAME ${t} COMMAND ${t})
+endforeach()
