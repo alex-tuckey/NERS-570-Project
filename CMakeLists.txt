@@ -19,6 +19,8 @@ add_library(crackgrowth
   src/ParisCrackModel.cpp
   src/TimeIntegrator.cpp
   src/RK4.cpp
+  src/BDF2.cpp
+  src/SDC.cpp
   src/IntegratorFactory.cpp
 )
 target_include_directories(crackgrowth PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
@@ -26,7 +28,7 @@ target_compile_options(crackgrowth PRIVATE ${CRACKGROWTH_WARNINGS})
 
 # ---------------- tests ----------------
 enable_testing()
-foreach(t test_paris_model test_rk4)
+foreach(t test_paris_model test_rk4 test_bdf2 test_sdc)
   add_executable(${t} tests/${t}.cpp)
   target_link_libraries(${t} PRIVATE crackgrowth)
   target_compile_options(${t} PRIVATE ${CRACKGROWTH_WARNINGS})
