@@ -13,24 +13,24 @@ class MonteCarlo {
 
     private:
 
-        Sampler& sampler;
-        crackgrowth::TimeIntegrator& integrator;
+        Sampler& _sampler;
+        crackgrowth::TimeIntegrator& _integrator;
 
-        std::size_t num_iterations;
+        std::size_t _num_iterations;
 
         // Fixed crack-growth parameters
-        double aCrit;
-        double dN;
+        double _aCrit;
+        double _dN;
 
         // Monte Carlo statistics
-        double Nf_mean = 0.0;
-        double Nf_std = 0.0;
+        double _Nf_mean = 0.0;
+        double _Nf_std = 0.0;
 
         // Store all samples for plotting or further analysis
-        std::vector<double> Nf_samples; 
+        std::vector<double> _Nf_samples; 
 
         // Internal accumulator for Welford's algorithm
-        double M2 = 0.0;
+        double _M2 = 0.0;
 
         void calculate_statistics(double Nf, std::size_t n);
 
@@ -45,8 +45,8 @@ class MonteCarlo {
 
         void serialMC();
 
-        double get_mean() const { return Nf_mean; }
-        double get_std() const { return Nf_std; }
+        double get_mean() const { return _Nf_mean; }
+        double get_std() const { return _Nf_std; }
     };
 
 }

@@ -12,35 +12,35 @@ namespace montecarlo {
                            std::size_t num_iterations,
                            double aCrit,
                            double dN)
-        : sampler(sampler),
-          integrator(integrator),
-          num_iterations(num_iterations),
-          aCrit(aCrit),
-          dN(dN)
+        : _sampler(sampler),
+          _integrator(integrator),
+          _num_iterations(num_iterations),
+          _aCrit(aCrit),
+          _dN(dN)
     {
     }
 
     // Welford's online algorithm for calculating mean and variance
     void MonteCarlo::calculate_statistics(double Nf, std::size_t n) {
 
-        double delta = Nf - Nf_mean;
+        double delta = Nf - _Nf_mean;
         
-        Nf_mean += delta / static_cast<double>(n);
+        _Nf_mean += delta / static_cast<double>(n);
 
-        M2 += delta * (Nf - Nf_mean);
+        _M2 += delta * (Nf - _Nf_mean);
     }
 
     void MonteCarlo::serialMC() {
 
         // Reset statistics
-        Nf_mean = 0.0;
-        Nf_std = 0.0;
-        M2 = 0.0;
+        _Nf_mean = 0.0;
+        _Nf_std = 0.0;
+        _M2 = 0.0;
 
-        for (std::size_t i = 1; i <= num_iterations; ++i) {
+        for (std::size_t i = 1; i <= _num_iterations; ++i) {
 
             // Generate random parameters
-            Sample s = sampler.sample();
+            Sample s = _sampler.sample();
 
             // Construct crack-growth model using sampled parameters
             crackgrowth::MaterialProperties props;
@@ -49,27 +49,27 @@ namespace montecarlo {
             props.Y = 1.0; // geometry factor (assumed constant)
             props.deltaSigma = s.dS;
             props.a0 = s.a0;
-            props.aCrit = aCrit;
+            props.aCrit = _aCrit;
             crackgrowth::ParisCrackModel model(props);
 
             // Reset integrator history
-            integrator.reset();
+            _integrator.reset();
 
             // Integrate until critical crack length is reached
-            crackgrowth::SolveResult result = integrator.solveToCritical(model, s.a0, aCrit, dN);
+            crackgrowth::SolveResult result = _integrator.solveToCritical(model, s.a0, _aCrit, _dN);
 
             // Update statistics
             MonteCarlo::calculate_statistics(result.cyclesToFailure, i);
 
             // Store individual Nf samples for further analysis
-            Nf_samples.push_back(result.cyclesToFailure);
+            _Nf_samples.push_back(result.cyclesToFailure);
         }
 
-        Nf_std = std::sqrt(M2 / static_cast<double>(num_iterations - 1));
+        _Nf_std = std::sqrt(_M2 / static_cast<double>(_num_iterations - 1));
 
         // Write Nf samples to a file for further analysis
-        std::ofstream outfile("../plotting/Nf_samples_" + integrator.name() + ".txt");
-        for (double Nf : Nf_samples){
+        std::ofstream outfile("../plotting/Nf_samples_" + _integrator.name() + ".txt");
+        for (double Nf : _Nf_samples){
             outfile << Nf << '\n';
         }
         outfile.close();
