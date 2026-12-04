@@ -1,0 +1,32 @@
+
+name: CI
+
+# Run whenever code is pushed or a PR is opened/updated to main branch
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download repository onto the runner
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      # Configure the project with CMake
+      - name: Configure
+        run: cmake -S . -B build
+
+      # Compile the project
+      - name: Build
+        run: cmake --build build
+
+      # Run the tests
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
