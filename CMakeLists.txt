@@ -28,6 +28,12 @@ add_library(crackgrowth
 target_include_directories(crackgrowth PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_options(crackgrowth PRIVATE ${CRACKGROWTH_WARNINGS})
 
+find_package(OpenMP)
+
+if(OpenMP_CXX_FOUND)
+    target_link_libraries(crackgrowth PRIVATE OpenMP::OpenMP_CXX)
+endif()
+
 # ---------------- tests ----------------
 enable_testing()
 foreach(t test_paris_model test_rk4 test_bdf2 test_sdc test_sampler test_monte_carlo)

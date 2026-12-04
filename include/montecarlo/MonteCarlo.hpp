@@ -44,6 +44,7 @@ class MonteCarlo {
                    double dN);
 
         void serialMC();
+        void parallelMC();
 
         double get_mean() const { return _Nf_mean; }
         double get_std() const { return _Nf_std; }
