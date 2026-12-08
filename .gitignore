@@ -1,3 +1,11 @@
 build/
-plotting/serial/
-plotting/parallel/
+
+benchmarks/parallel_study
+benchmarks/*.rk4
+benchmarks/*.sdc
+benchmarks/*.bdf2
+
+plotting/*.png
+plotting/*.rk4
+plotting/*.sdc
+plotting/*.bdf2

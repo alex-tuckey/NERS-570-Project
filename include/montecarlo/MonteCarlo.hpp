@@ -13,14 +13,14 @@ class MonteCarlo {
 
     private:
 
-        Sampler& _sampler;
         crackgrowth::TimeIntegrator& _integrator;
-
-        std::size_t _num_iterations;
 
         // Fixed crack-growth parameters
         double _aCrit;
         double _dN;
+
+        size_t _n_samples;
+        unsigned int _seed;
 
         // Monte Carlo statistics
         double _Nf_mean = 0.0;
@@ -33,23 +33,25 @@ class MonteCarlo {
         double _M2 = 0.0;
 
         void calculate_statistics(double Nf, std::size_t n);
+        void save_results(const std::string& filename);
 
     public:
 
         // constructor
-        MonteCarlo(Sampler& sampler,
-                   crackgrowth::TimeIntegrator& integrator,
-                   std::size_t num_iterations,
+        MonteCarlo(crackgrowth::TimeIntegrator& integrator,
                    double aCrit,
-                   double dN);
+                   double dN,
+                   size_t n_samples,
+                   unsigned int seed);
 
         void serialMC();
-        void parallelMC();
+        void parallelMC(int n_threads);
 
+        void set_n_samples(size_t n_samples) { _n_samples = n_samples; }
         double get_mean() const { return _Nf_mean; }
         double get_std() const { return _Nf_std; }
     };
 
 }
 
-#endif
+#endif // MONTECARLO_MONTECARLO_HPP

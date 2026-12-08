@@ -23,3 +23,7 @@ Compile:
 ## Running tests
 
     ctest --test-dir build --output-on-failure
+
+## Parallel scaling tests
+
+    ./recipe
