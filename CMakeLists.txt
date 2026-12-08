@@ -42,6 +42,10 @@ foreach(t test_paris_model test_rk4 test_bdf2 test_sdc test_sampler test_monte_c
 endforeach()
 
 # ---------------- studies ----------------
+add_executable(integrator_study benchmarks/integrator_study.cpp)
+target_link_libraries(integrator_study PRIVATE crackgrowth)
+target_compile_options(integrator_study PRIVATE ${CRACKGROWTH_WARNINGS})
+
 add_executable(parallel_study benchmarks/parallel_study.cpp)
 target_link_libraries(parallel_study PRIVATE crackgrowth)
 target_compile_options(parallel_study PRIVATE ${CRACKGROWTH_WARNINGS})
