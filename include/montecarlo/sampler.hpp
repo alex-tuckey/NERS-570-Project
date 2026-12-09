@@ -16,12 +16,12 @@ namespace montecarlo {
 
         private:
 
-            std::mt19937 generator;
+            std::mt19937 _generator;
 
-            std::lognormal_distribution<double> dist_a0;
-            std::normal_distribution<double> dist_m;
-            std::normal_distribution<double> noise_C;
-            std::normal_distribution<double> dist_dS;
+            std::lognormal_distribution<double> _dist_a0;
+            std::normal_distribution<double> _dist_m;
+            std::normal_distribution<double> _noise_C;
+            std::normal_distribution<double> _dist_dS;
 
         public:
 
