@@ -4,6 +4,7 @@ Time Integration and Uncertainty Quantification for Fatigue Crack Growth in AM T
 ## Requirements
 - C++20 compatible compiler
 - CMake >= 3.16
+- OpenMP
 
 ## Building
 

@@ -45,7 +45,7 @@ class MonteCarlo {
                    unsigned int seed);
 
         void serialMC();
-        void parallelMC(int n_threads);
+        void parallelMC(int n_threads, bool write_output = true);
 
         void set_n_samples(size_t n_samples) { _n_samples = n_samples; }
         double get_mean() const { return _Nf_mean; }

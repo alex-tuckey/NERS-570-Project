@@ -88,7 +88,7 @@ void test_parallel_reproduces_serial() {
 
         for (int n_threads : {1, 2, 4, 8, 12, 16, 24, 32}) {
 
-            mc.parallelMC(n_threads);
+            mc.parallelMC(n_threads, false);
 
             const double mean_Nf = mc.get_mean();
             const double std_Nf = mc.get_std();

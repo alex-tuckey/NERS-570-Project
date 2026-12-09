@@ -98,7 +98,7 @@ namespace montecarlo {
         save_results( (outdir / ("B1." + _integrator.name())).string() );
     }
 
-    void MonteCarlo::parallelMC(int n_threads) {
+    void MonteCarlo::parallelMC(int n_threads, bool write_output) {
 
         // Reset statistics
         _Nf_mean = 0.0;
@@ -157,9 +157,11 @@ namespace montecarlo {
         }
         _Nf_std = std::sqrt(_M2 / static_cast<double>(_n_samples - 1));
 
-        // Write Nf samples to a file for further analysis
-        save_results( (outdir / ("B2_threads=" + std::to_string(n_threads)
-                       + "." + _integrator.name())).string() );
+        // Write Nf samples to a file for further analysis if not benchmarking
+        if (write_output) {
+            save_results( (outdir / ("B2_threads=" + std::to_string(n_threads)
+                           + "." + _integrator.name())).string() );
+        }
 
     }
 
